@@ -17,6 +17,10 @@ const theme = createTheme({
   },
   shape: { borderRadius: 8 },
   components: {
+    /** CssBaseline 이 흰 배경을 덮어쓰지 않도록 CSS 변수를 사용합니다 (다크 모드). */
+    MuiCssBaseline: {
+      styleOverrides: { body: { backgroundColor: 'var(--color-bg-primary)', color: 'var(--color-text-primary)' } },
+    },
     MuiButton: {
       styleOverrides: { root: { textTransform: 'none', minHeight: 44 } },
     },

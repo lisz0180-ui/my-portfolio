@@ -1,21 +1,25 @@
+import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
-import { SectionCard } from '../components/ui';
+import { ProjectGrid } from '../components/projects';
 
 /**
- * Projects 페이지
+ * Projects 페이지 (프로젝트 카드 목록)
  *
  * Example usage:
  * <Route path="/projects" element={<ProjectsPage />} />
  */
 export default function ProjectsPage() {
   return (
-    <Container
-      maxWidth="md"
-      sx={{ px: { xs: 2, md: 3 }, py: { xs: 2, md: 4 }, display: 'flex', alignItems: 'center' }}
-    >
-      <SectionCard title="Projects">
-        Projects 페이지가 개발될 공간입니다. 포트폴리오 작품들이 들어갈 예정입니다.
-      </SectionCard>
-    </Container>
+    <Box sx={{ width: '100%', bgcolor: 'var(--color-bg-secondary)' }}>
+      <Container maxWidth="md" sx={{ px: { xs: 2, md: 3 }, py: { xs: 3, md: 5 } }}>
+        <Box
+          component="h1"
+          sx={{ m: 0, mb: 3, textAlign: 'center', fontSize: { xs: '2rem', md: '2.5rem' }, lineHeight: 1.3 }}
+        >
+          Projects
+        </Box>
+        <ProjectGrid />
+      </Container>
+    </Box>
   );
 }

@@ -6,7 +6,9 @@ import CssBaseline from '@mui/material/CssBaseline';
 import '@fontsource/roboto/400.css';
 import '@fontsource/roboto/500.css';
 import '@fontsource/roboto/700.css';
+import '@fontsource/black-han-sans/400.css';
 import App from './App.jsx';
+import PortfolioProvider from './context/portfolio-provider.jsx';
 import theme from './theme.js';
 import './index.css';
 
@@ -16,7 +18,9 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <HashRouter>
-        <App />
+        <PortfolioProvider>
+          <App />
+        </PortfolioProvider>
       </HashRouter>
     </ThemeProvider>
   </React.StrictMode>,

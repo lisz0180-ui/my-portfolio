@@ -1,36 +1,32 @@
+import { Fragment } from 'react';
 import Box from '@mui/material/Box';
-import Container from '@mui/material/Container';
+import { HomeAboutSection } from '../components/about';
 import { ContactSection } from '../components/contact';
-import { SectionCard } from '../components/ui';
+import { HeroSection, SectionBand, WaveStage } from '../components/landing';
+import { HomeProjectsSection } from '../components/projects';
+import { HomeSkillSection } from '../components/skills';
+import { useWaveEnabled } from '../hooks/use-wave-enabled';
 
-const SECTIONS = [
-  {
-    id: 'hero',
-    title: 'Hero',
-    label: '01',
-    isDark: true,
-    text: '여기는 Hero 섹션입니다. 메인 비주얼, 이름, 간단 소개가 들어갈 예정입니다.',
-  },
-  {
-    id: 'about',
-    title: 'About Me',
-    label: '02',
-    text: '여기는 About Me 섹션입니다. 간단한 자기소개와 \'더 알아보기\' 버튼이 들어갈 예정입니다.',
-  },
-  {
-    id: 'skill-tree',
-    title: 'Skill Tree',
-    label: '03',
-    isSoft: true,
-    text: '여기는 Skill Tree 섹션입니다. 기술 스택을 트리나 프로그레스바로 시각화할 예정입니다.',
-  },
-  {
-    id: 'projects',
-    title: 'Projects',
-    label: '04',
-    text: '여기는 Projects 섹션입니다. 대표작 썸네일 3-4개와 \'더 보기\' 버튼이 들어갈 예정입니다.',
-  },
+const SECTIONS = [{ id: 'about' }, { id: 'skill-tree' }, { id: 'projects' }];
+
+/** 실제 내용이 연결된 섹션 */
+const LINKED_SECTIONS = {
+  about: HomeAboutSection,
+  'skill-tree': HomeSkillSection,
+  projects: HomeProjectsSection,
+};
+
+/** 위/아래 이동 버튼이 쓰는 섹션 순서와 이름 */
+const NAV_ORDER = [
+  { id: 'hero', name: 'Hero' },
+  { id: 'about', name: 'About Me' },
+  { id: 'skill-tree', name: 'Skill Tree' },
+  { id: 'projects', name: 'Projects' },
+  { id: 'contact', name: 'Contact' },
 ];
+
+/** 섹션 띠 배경을 번갈아 사용 */
+const BACKGROUNDS = ['var(--color-bg-primary)', 'var(--color-bg-secondary)'];
 
 /**
  * Home 페이지 (5개 섹션)
@@ -39,16 +35,34 @@ const SECTIONS = [
  * <Route path="/" element={<HomePage />} />
  */
 export default function HomePage() {
+  const isWave = useWaveEnabled();
+  const bands = [
+    ...SECTIONS.map(({ id }) => {
+      const LinkedSection = LINKED_SECTIONS[id];
+      return { id, content: <LinkedSection /> };
+    }),
+    { id: 'contact', content: <ContactSection /> },
+  ].map(({ id, content }, index) => {
+    const background = BACKGROUNDS[index % 2];
+    /** NAV_ORDER[0] 은 Hero 이므로 이 섹션의 위치는 index + 1 */
+    const band = (
+      <SectionBand background={background} previous={NAV_ORDER[index]} next={NAV_ORDER[index + 2]}>
+        {content}
+      </SectionBand>
+    );
+    return { id, background, content: band };
+  });
+  const items = [{ id: 'hero', background: '#10241F', content: <HeroSection /> }, ...bands];
+
+  if (isWave) {
+    return <WaveStage items={items} />;
+  }
+
   return (
-    <Container maxWidth="md" sx={{ px: { xs: 2, md: 3 }, py: { xs: 2, md: 4 } }}>
-      <Box sx={{ display: 'flex', flexDirection: 'column', gap: { xs: 2, md: 3 } }}>
-        {SECTIONS.map(({ id, text, ...rest }) => (
-          <SectionCard key={id} id={id} {...rest}>
-            {text}
-          </SectionCard>
-        ))}
-        <ContactSection />
-      </Box>
-    </Container>
+    <Box sx={{ width: '100%' }}>
+      {items.map(({ id, content }) => (
+        <Fragment key={id}>{content}</Fragment>
+      ))}
+    </Box>
   );
 }
