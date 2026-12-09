@@ -7,6 +7,7 @@ import Grid from '@mui/material/Grid';
 import { usePortfolio } from '../../hooks/use-portfolio';
 import AboutLineField from './about-line-field';
 import AboutPrinciples from './about-principles';
+import AboutReasonCard from './about-reason-card';
 import ExperienceBar from './experience-bar';
 import RecordBoard from './record-board';
 
@@ -44,22 +45,7 @@ export default function HomeAboutSection() {
             </Box>
             <Box sx={{ color: 'rgba(255,255,255,0.7)', ...minor }}>{education} {major}</Box>
             <Box sx={{ fontWeight: 700 }}>{career}</Box>
-            {/* Hero 의 큰 제목과 구분되도록, 메모처럼 읽히는 인용 상자로 보여줍니다. */}
-            <Box
-              component="figure"
-              sx={{ m: 0, mt: 2.5, p: 2, borderRadius: 2, border: '1px dashed rgba(255,255,255,0.25)', bgcolor: 'rgba(255,255,255,0.04)', wordBreak: 'keep-all' }}
-            >
-              <Box component="figcaption" sx={{ fontFamily: 'monospace', fontSize: '0.75rem', color: 'rgba(255,255,255,0.55)', ...minor }}>
-                // 개발을 시작한 이유
-              </Box>
-              <Box sx={{ my: 1, fontSize: { xs: '1.15rem', md: '1.3rem' }, fontWeight: 300, lineHeight: 1.5 }}>
-                “흩어진 기록을, 한눈에.”
-              </Box>
-              <Box sx={{ fontSize: '0.9rem', lineHeight: 1.6, color: 'rgba(255,255,255,0.7)', ...minor }}>
-                업체가 늘수록 진단 결과와 회의 기록이 엑셀, 메일, 메신저에 흩어졌습니다.
-                업체별 내용을 한곳에서 보는 도구를 만들기 위해 개발을 시작했습니다.
-              </Box>
-            </Box>
+            <AboutReasonCard focus={focus} />
           </Grid>
           <Grid size={{ xs: 12, md: 6 }} sx={{ textAlign: 'center', ...fade(focus === 'visibility' ? 0.25 : (focus === 'simple' ? 0 : 1)) }}>
             <RecordBoard />
