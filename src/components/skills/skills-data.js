@@ -23,6 +23,9 @@ export const skillCatalog = [
   { id: 14, icon: 'tool', name: 'MongoDB', category: '도구 & 기타', description: '문서 형태로 저장하는 NoSQL 데이터베이스' },
 ];
 
+/** Home 의 두 도표가 함께 쓰는 자동 재생 간격 (ms) */
+export const AUTO_INTERVAL = 2400;
+
 /** 카테고리 표시 순서와 색상 */
 export const categoryColors = {
   Frontend: '#1A8CFF',

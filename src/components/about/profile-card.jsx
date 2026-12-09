@@ -8,17 +8,17 @@ import CareerList from './career-list';
 import ProfilePhoto from './profile-photo';
 
 /**
- * 기본 정보 카드 (사진, 이름, 학력, 전공, 경력)
+ * 기본 정보 카드 (사진, 이름, 학력, 전공, 커리어, 경력)
  *
  * Props:
- * @param {object} basicInfo - { name, education, major, experience, photo } [Required]
+ * @param {object} basicInfo - { name, education, major, career, experience, photo } [Required]
  * @param {function} onPhotoChange - 사진이 선택되면 data URL 을 전달 [Required]
  *
  * Example usage:
  * <ProfileCard basicInfo={data.basicInfo} onPhotoChange={handlePhotoChange} />
  */
 function ProfileCard({ basicInfo, onPhotoChange }) {
-  const { name, education, major, experience, photo } = basicInfo;
+  const { name, education, major, career, experience, photo } = basicInfo;
 
   return (
     <Card component="section" elevation={0} aria-label="기본 정보" sx={cardStyle}>
@@ -35,6 +35,7 @@ function ProfileCard({ basicInfo, onPhotoChange }) {
               <Box sx={{ fontSize: { xs: '1rem', md: '1.15rem' }, lineHeight: 1.6, color: 'var(--color-text-secondary)' }}>
                 {education} · {major}
               </Box>
+              <Box sx={{ fontSize: { xs: '1rem', md: '1.15rem' }, lineHeight: 1.6, fontWeight: 700 }}>{career}</Box>
             </Box>
           </Grid>
         </Grid>

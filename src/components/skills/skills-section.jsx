@@ -34,7 +34,7 @@ function SkillsSection({ skills, onAddSkill, onLevelChange }) {
 
   return (
     <Box component="section" aria-labelledby="skills-title">
-      <SectionHeading id="skills-title" title="스킬">
+      <SectionHeading id="skills-title" title="개발 역량">
         <Button aria-pressed={isEditing} onClick={() => setIsEditing((prev) => !prev)} sx={{ color: 'var(--color-primary-dark)' }}>
           {isEditing ? '수정 완료' : '레벨 수정'}
         </Button>

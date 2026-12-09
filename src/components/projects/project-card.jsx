@@ -1,28 +1,41 @@
+import { useState } from 'react';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
-import CardMedia from '@mui/material/CardMedia';
 import Chip from '@mui/material/Chip';
 import GitHub from '@mui/icons-material/GitHub';
 import OpenInNew from '@mui/icons-material/OpenInNew';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import ProjectPreview from './project-preview';
+import { PROJECT_PREVIEWS } from './project-slides';
 
 /**
- * 프로젝트 카드 (썸네일, 설명, 기술, 사이트/코드 링크)
+ * 프로젝트 카드 (썸네일/미리보기, 설명, 기술, 사이트/코드 링크)
+ * 마우스를 올리면 미리보기가 재생되고, 터치/키보드는 '미리보기' 버튼을 씁니다.
  *
  * Props:
- * @param {object} project - { title, description, image, tags, demoUrl, codeUrl } [Required]
+ * @param {object} project - { id, title, description, image, tags, demoUrl, codeUrl } [Required]
  *
  * Example usage:
  * <ProjectCard project={PROJECTS[0]} />
  */
 export default function ProjectCard({ project }) {
-  const { title, description, image, tags, demoUrl, codeUrl } = project;
+  const { id, title, description, image, tags, demoUrl, codeUrl } = project;
+  const [isPlaying, setIsPlaying] = useState(false);
+  /** '동작 줄이기'에서는 마우스를 올려도 자동으로 시작하지 않습니다. */
+  const isReduced = useMediaQuery('(prefers-reduced-motion: reduce)', { noSsr: true });
   const external = { target: '_blank', rel: 'noopener noreferrer' };
 
   return (
     <Card
       elevation={0}
+      onPointerEnter={(event) => {
+        if (event.pointerType === 'mouse' && !isReduced) setIsPlaying(true);
+      }}
+      onPointerLeave={(event) => {
+        if (event.pointerType === 'mouse') setIsPlaying(false);
+      }}
       sx={{
         height: '100%',
         display: 'flex',
@@ -37,12 +50,12 @@ export default function ProjectCard({ project }) {
         '@media (prefers-reduced-motion: reduce)': { transition: 'none', '&:hover': { transform: 'none' } },
       }}
     >
-      <CardMedia
-        component="img"
-        image={image}
-        alt={`${title} 화면`}
-        loading="lazy"
-        sx={{ aspectRatio: '16 / 9', objectFit: 'cover', objectPosition: 'top' }}
+      <ProjectPreview
+        title={title}
+        thumbnail={image}
+        preview={PROJECT_PREVIEWS[id]}
+        isPlaying={isPlaying}
+        onToggle={() => setIsPlaying((prev) => !prev)}
       />
       <CardContent sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column', gap: 1.5, p: 2 }}>
         <Box component="h3" sx={{ m: 0, fontSize: '1.2rem', lineHeight: 1.3 }}>{title}</Box>

@@ -7,6 +7,7 @@ export const aboutMeData = {
     name: '엄지섭',
     education: '포항공과대학교',
     major: '신소재공학과',
+    career: '온플러스 마케팅팀',
     experience: '시장조사 5년, 바이어발굴 5년, ESG컨설팅 2년, 중대재해처벌법 컨설팅 2년',
     photo: '',
   },

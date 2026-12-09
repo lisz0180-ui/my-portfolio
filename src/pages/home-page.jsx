@@ -28,6 +28,9 @@ const NAV_ORDER = [
 /** 섹션 띠 배경을 번갈아 사용 */
 const BACKGROUNDS = ['var(--color-bg-primary)', 'var(--color-bg-secondary)'];
 
+/** 어두운 배경을 쓰는 섹션 (Hero 와 구분되도록 중성에 가까운 색) */
+const DARK_BACKGROUNDS = { about: '#141417', 'skill-tree': '#0B1220' };
+
 /**
  * Home 페이지 (5개 섹션)
  *
@@ -43,10 +46,10 @@ export default function HomePage() {
     }),
     { id: 'contact', content: <ContactSection /> },
   ].map(({ id, content }, index) => {
-    const background = BACKGROUNDS[index % 2];
+    const background = DARK_BACKGROUNDS[id] ?? BACKGROUNDS[index % 2];
     /** NAV_ORDER[0] 은 Hero 이므로 이 섹션의 위치는 index + 1 */
     const band = (
-      <SectionBand background={background} previous={NAV_ORDER[index]} next={NAV_ORDER[index + 2]}>
+      <SectionBand background={background} isDark={id in DARK_BACKGROUNDS} previous={NAV_ORDER[index]} next={NAV_ORDER[index + 2]}>
         {content}
       </SectionBand>
     );

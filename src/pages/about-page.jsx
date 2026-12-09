@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react';
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import { ContentAccordion, ProfileCard } from '../components/about';
-import { SkillsSection } from '../components/skills';
+import { BusinessSkillsSection, SkillsSection } from '../components/skills';
 import { FeedbackSnackbar, SectionHeading } from '../components/ui';
 import { usePortfolio } from '../hooks/use-portfolio';
 
@@ -25,7 +25,7 @@ export default function AboutPage() {
 
   const handleSave = useCallback((id, content) => {
     updateSectionContent(id, content);
-    setMessage('저장했어요. 홈 탭에도 반영됩니다.');
+    setMessage('저장했어요.');
   }, [updateSectionContent]);
 
   const handleAddSkill = useCallback((skill) => {
@@ -59,6 +59,7 @@ export default function AboutPage() {
             </Box>
           </Box>
           <SkillsSection skills={aboutMeData.skills} onAddSkill={handleAddSkill} onLevelChange={updateSkillLevel} />
+          <BusinessSkillsSection />
         </Box>
         <FeedbackSnackbar message={message} onClose={() => setMessage('')} />
       </Container>
